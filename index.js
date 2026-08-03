@@ -21,7 +21,7 @@ const headers = {
 app.get('/', async (req, res) => {
     try {
 
-        const resp = await axios.get(`${SHIPMENTS}?properties=name,order_status,shipment_id_number`, { headers });
+        const resp = await axios.get(`${SHIPMENTS}?limit=100&properties=name,order_status,shipment_id_number`, { headers });
         const data = resp.data.results;
 
         res.render('homepage', { title: 'Homepage | Shipments', data });
@@ -40,11 +40,17 @@ app.get('/update-cobj', (req, res) => {
 // ROUTE 3 - Create a new record from the form, then go back to the homepage
 app.post('/update-cobj', async (req, res) => {
 
-    // >>> BLANK 4 HERE
+    const newShipment = {
+    properties: {
+        name: req.body.name,
+        order_status: req.body.order_status,
+        shipment_id_number: req.body.shipment_id_number
+    }
+};
 
     try {
 
-        // >>> BLANK 5 HERE
+        await axios.post(SHIPMENTS, newShipment, { headers });
 
         res.redirect('/');
     } catch (err) {
