@@ -1,0 +1,17 @@
+doctype html
+html
+    head
+        title= `${title}`
+        meta(name="viewport" content="width=device-width, initial-scale=1")
+        link(rel="stylesheet", href="/css/style.css")
+    body
+        h1 Add a New Shipment
+        a(href="/") Return to homepage
+        form(method="POST" action="/update-cobj")
+            label Name
+            input(type="text" name="name")
+            label Order Status
+            input(type="text" name="order_status")
+            label Shipment ID Number
+            input(type="number" name="shipment_id_number")
+            button(type="submit") Add Shipment

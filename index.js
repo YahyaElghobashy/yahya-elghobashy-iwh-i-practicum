@@ -33,7 +33,7 @@ app.get('/', async (req, res) => {
 // ROUTE 2 - Show the form for adding a new record
 app.get('/update-cobj', (req, res) => {
 
-    // >>> BLANK 3 HERE
+    res.render('updates', { title: 'Update Custom Object Form | Integrating With HubSpot I Practicum' });
 
 });
 
