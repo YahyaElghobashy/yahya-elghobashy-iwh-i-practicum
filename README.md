@@ -25,17 +25,24 @@ https://app.hubspot.com/contacts/51824267/objects/2-66901963/views/all/list
 
 ## Running locally
 
-1. Clone the repo and install dependencies: npm install
+1. Clone the repo and install dependencies:
 
-2. Create a `.env` file in the project root with a HubSpot private app token: PRIVATE_APP_ACCESS=your-private-app-token-here
+   ```bash
+   npm install
+   ```
 
-The private app needs read and write scopes for custom objects and custom object schemas. `.env` is gitignored so the token is never committed.
+2. Create a `.env` file in the project root with a HubSpot private app token:
 
-3. Start the server: node index.js
+   ```
+   PRIVATE_APP_ACCESS=your-private-app-token-here
+   ```
 
+   The private app needs read and write scopes for custom objects and custom object schemas. `.env` is gitignored so the token is never committed.
+
+3. Start the server:
+
+   ```bash
+   node index.js
+   ```
 
 4. Open http://localhost:3000
-
-## Built with
-
-Node.js · Express · Axios · Pug · HubSpot CRM API v3
