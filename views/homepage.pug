@@ -1,0 +1,19 @@
+doctype html
+html
+    head
+        title= `${title}`
+        meta(name="viewport" content="width=device-width, initial-scale=1")
+        link(rel="stylesheet", href="/css/style.css")
+    body
+        h1 Custom Object Table
+        a(href="/update-cobj") Add to this table
+        table
+            tr
+                th Name
+                th Order Status
+                th Shipment ID Number
+            each shipment in data
+                tr
+                    td= shipment.properties.name
+                    td= shipment.properties.order_status
+                    td= shipment.properties.shipment_id_number
